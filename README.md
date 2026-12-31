@@ -196,7 +196,7 @@ python3 tools/ya_archive_fetch.py <sheet_id> research/scans/2026-01-01-ivanov.jp
 gentree/
 ├── README.md                  # этот файл
 ├── LICENSE                    # MIT
-├── AGENTS.md                  # точка входа для агента (создаётся в финальном шаге сборки)
+├── AGENTS.md                  # точка входа для агента: правила и сценарии
 ├── CLAUDE.md                  # указатель на AGENTS.md для Claude Code
 ├── PROMPT.md                  # короткий промпт для любого агента
 ├── gentree.json               # настройки: proband, editor
