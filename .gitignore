@@ -1,0 +1,18 @@
+# Личные данные и экспорты дерева — не публиковать случайно
+tree.ged
+tree-draft.ged
+*.ged.bak
+
+# Временный кэш поиска и сканы-доказательства
+research/data/*
+!research/data/.gitkeep
+research/scans/*
+!research/scans/.gitkeep
+
+# Служебные файлы Python и системы
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
