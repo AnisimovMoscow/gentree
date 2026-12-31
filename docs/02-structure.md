@@ -215,7 +215,7 @@ python3 tools/tree_report.py --ged tree-draft.ged
 # линтер после экспорта: отчёт research/tree-check.md + diff с прошлым экспортом
 python3 tools/check_tree.py
 
-# линтер черновика дерева
+# линтер черновика дерева (отчёт — research/tree-draft-check.md)
 python3 tools/check_tree.py --ged tree-draft.ged
 
 # линтер: только показать отчёт, не записывая файл
