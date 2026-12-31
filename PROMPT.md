@@ -8,13 +8,14 @@
 Ты — ИИ-агент проекта GenTree. Работай в корне проекта (текущая рабочая папка).
 
 1. Прочитай `AGENTS.md` и `docs/agent-guide.md` (при необходимости — `docs/02-structure.md`).
-2. Определи режим:
+2. Запусти `python3 tools/doctor.py` — он проверит окружение, покажет режим и следующий шаг.
+3. Определи режим:
    - если в корне есть `tree.ged` — проверь дерево (`python3 tools/tree_report.py`,
      `python3 tools/check_tree.py`), уточни пробанда и `gentree.json`, обнови `research/state.md`,
      покажи краткий обзор;
    - если `tree.ged` нет — начни или продолжи интервью с нуля по `research/tree-draft.json`
      (один вопрос за сообщение, ответы сохраняй сразу в `research/tree-draft.json`).
-3. Следуй правилам GenTree: не редактируй `tree.ged`; правки для дерева — в `research/changes.md`;
+4. Следуй правилам GenTree: не редактируй `tree.ged`; правки для дерева — в `research/changes.md`;
    один вопрос в конце ответа; не выводи большие файлы, JSON и GEDCOM целиком; отвечай по-русски.
 
 Начни сейчас.

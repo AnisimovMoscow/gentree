@@ -38,6 +38,7 @@ gentree/
 │   ├── data/                  # временный кэш выгрузок поиска, search-errors.log, tree-snapshot.json
 │   └── scans/                 # временные сканы-доказательства (по одному на находку)
 ├── tools/
+│   ├── doctor.py              # проверка перед стартом: окружение, режим, git, следующий шаг
 │   ├── state.py               # сводка состояния для старта шага
 │   ├── tree_report.py         # обзор docs/05-tree-overview.md; --who ID и --find TEXT
 │   ├── check_tree.py          # линтер дерева после экспорта -> research/tree-check.md
@@ -66,6 +67,9 @@ gentree/
 - Другие настройки могут добавляться по мере необходимости.
 
 ## Поток работы
+
+Перед первым запуском (и после подключения к git): `python3 tools/doctor.py` — проверит Python, файлы
+шаблона, `gentree.json`, определит режим A/B, найдёт личные файлы в git и подскажет следующий шаг.
 
 ### Если дерево уже есть
 
@@ -223,6 +227,9 @@ python3 tools/tree_report.py --ged tree-draft.ged --person I1
 ## Команды
 
 ```bash
+# проверка перед стартом: окружение, режим A/B, личные файлы в git, следующий шаг
+python3 tools/doctor.py
+
 # сводка состояния для старта шага (вместо чтения больших файлов)
 python3 tools/state.py
 
