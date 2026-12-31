@@ -3,6 +3,10 @@ tree.ged
 tree-draft.ged
 *.ged.bak
 
+# Черновик дерева для сценария «с нуля»
+research/tree-draft.json
+research/tree-draft-check.md
+
 # Временный кэш поиска и сканы-доказательства
 research/data/*
 !research/data/.gitkeep

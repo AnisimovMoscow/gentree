@@ -27,7 +27,8 @@ gentree/
 │   ├── changes.md             # ЧТО ВНЕСТИ В ДЕРЕВО: очередь; внесённое — в archive/changes-done.md
 │   ├── gap-map.md             # ТОЛЬКО открытые пробелы и статусы (полная история — в archive/)
 │   ├── gap-matrix.md          # матрица «пробел × источник»: коды пробелов, кандидаты источников
-│   ├── tree-draft.json        # черновик дерева для сценария «с нуля» (источник для tree-draft.ged)
+│   ├── tree-draft.json        # черновик дерева для сценария «с нуля» (не в git)
+│   ├── tree-draft.example.json # пример формата черновика
 │   ├── tree-check.md          # отчёт линтера check_tree.py (генерируется, после каждого экспорта)
 │   ├── archive/               # архивы (не удалять; читать точечно)
 │   ├── cards/                 # карточки персон: <ID>-<фамилия>.md
@@ -114,6 +115,31 @@ gentree/
   уверенность.
 - Агент **обязан** добавлять сюда каждое уточнение, которое владелец должен внести в дерево.
 - Владелец после внесения сообщает агенту; агент сверяет с новым экспортом и переносит строку в архив.
+
+### Черновик дерева (`research/tree-draft.json`)
+
+Используется только в сценарии «с нуля» (пока нет `tree.ged`). Агент вносит сюда ответы
+интервью, затем собирает `tree-draft.ged`:
+
+```bash
+cp research/tree-draft.example.json research/tree-draft.json   # заготовка
+python3 tools/make_gedcom.py                                    # -> tree-draft.ged
+python3 tools/check_tree.py --ged tree-draft.ged
+python3 tools/tree_report.py --ged tree-draft.ged --person I1
+```
+
+Формат (пример — [research/tree-draft.example.json](../research/tree-draft.example.json)):
+
+- `schema_version` — версия формата (`1`); `meta` — `title`, `note` (необязательно).
+- `people[]`: `id` (`I1`, …), `given` (имя и отчество), `surname` (текущая фамилия), `maiden` (девичья,
+  необязательно), `sex` (`M`/`F`), `birth`/`death`/`burial` — объекты `{date, place}` (необязательно),
+  `note` (необязательно).
+- `families[]`: `id` (`F1`, …; можно не указывать — присвоится автоматически), `husband`, `wife`
+  (ID персон; один из супругов может отсутствовать), `children` (список ID), `marriage` — `{date, place}`.
+- Даты — в привычном виде: `15.05.1985`, `05.1985`, `1985`, `ок. 1939`, `до 1947`, `после 1961`,
+  `фев. 1986` (или GEDCOM `15 MAY 1985`).
+- `research/tree-draft.json` не коммитится (личные данные); после сборки `tree-draft.ged` импортируется в
+  ваш редактор, затем экспорт кладётся в `tree.ged`, и проект переходит к обычному потоку.
 
 ### Файлы карточек
 
@@ -226,6 +252,9 @@ python3 tools/lint_sizes.py
 
 # собрать tree-draft.ged из research/tree-draft.json (сценарий «с нуля»)
 python3 tools/make_gedcom.py
+
+# пример: собрать демо-черновик из образца
+python3 tools/make_gedcom.py --in research/tree-draft.example.json --out tree-draft.ged
 
 # полный список персон
 python3 tools/tree_report.py --all --stdout
