@@ -5,7 +5,9 @@ tree-draft.ged
 
 # Черновик дерева для сценария «с нуля»
 research/tree-draft.json
-research/tree-draft-check.md
+
+# Сгенерированные отчёты проверки (содержат имена)
+research/*-check.md
 
 # Временный кэш поиска и сканы-доказательства
 research/data/*
