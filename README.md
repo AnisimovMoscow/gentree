@@ -238,10 +238,44 @@ gentree/
 По умолчанию поиск ведётся только по бесплатным онлайн-источникам; платные услуги и офлайн-архивы —
 только по решению владельца.
 
-Опционально можно подключить сторонний навык
-[ex-ussr-kinship-research](https://github.com/DenisSergeevitch/ex-ussr-kinship-research) (MIT,
-справочник по исследованию родословной в бывшем СССР и Российской империи). В шаблон он не включён —
-это внешний ресурс, а правила GenTree остаются приоритетными.
+### Опциональный навык ex-ussr-kinship-research
+
+Сторонний навык [ex-ussr-kinship-research](https://github.com/DenisSergeevitch/ex-ussr-kinship-research)
+(MIT, [документация на русском](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/main/README.ru.md)) —
+справочник по исследованию родословной в бывшем СССР и Российской империи: историческая юрисдикция,
+варианты имён, стратегия поиска по архивам. В шаблон он не включён, но его можно подключить как навык
+вашего агента.
+
+**Как подключить (выберите один способ):**
+
+```bash
+# 1. Через Skills CLI (нужен Node.js; сам выберет агента и папку установки)
+npx skills add https://github.com/DenisSergeevitch/ex-ussr-kinship-research
+
+# 2. Вручную — клонировать в папку навыков вашего агента
+# Claude Code: для всех проектов или для одного проекта
+git clone https://github.com/DenisSergeevitch/ex-ussr-kinship-research ~/.claude/skills/ex-ussr-kinship-research
+git clone https://github.com/DenisSergeevitch/ex-ussr-kinship-research .claude/skills/ex-ussr-kinship-research
+
+# Codex
+git clone https://github.com/DenisSergeevitch/ex-ussr-kinship-research ~/.codex/skills/ex-ussr-kinship-research
+
+# OpenCode
+git clone https://github.com/DenisSergeevitch/ex-ussr-kinship-research .opencode/skills/ex-ussr-kinship-research
+```
+
+Папку навыков для других харнессов смотрите в их документации. Если навыки не поддерживаются, можно
+склонировать репозиторий рядом и попросить агента читать `SKILL.md` как справочник. Обновление —
+`git -C <папка навыка> pull --ff-only` (или повторите установку).
+
+**Что важно знать после подключения:**
+
+- Это **справочник, а не замена правилам GenTree**: приоритет у `AGENTS.md` и `docs/agent-guide.md`.
+  Агент обращается к `SKILL.md` и `references/` точечно, а не читает их целиком.
+- Структура `research/` остаётся прежней: не заводите CSV-реестры, `case-intake.yaml`, HTML-отчёты и
+  другие артефакты навыка — результаты ведите в карточках, находках и `research/changes.md`.
+- Скрипты навыка запускаются только по решению владельца; правила GenTree про бесплатный онлайн-поиск,
+  запрет обхода капчи и антибота, отсутствие писем и запросов без разрешения остаются в силе.
 
 ## Приватность и публикация
 
@@ -351,7 +385,8 @@ git checkout -- docs/05-tree-overview.md research/state.md research/journal.md \
 Шаблон и инструменты универсальны, но реестр источников по умолчанию собран для России. Добавьте свои
 источники в [docs/03-sources.md](docs/03-sources.md) и при необходимости региональную географию в
 [docs/04-geography.md](docs/04-geography.md). Для бывшего СССР полезен опциональный навык
-[ex-ussr-kinship-research](https://github.com/DenisSergeevitch/ex-ussr-kinship-research).
+[ex-ussr-kinship-research](https://github.com/DenisSergeevitch/ex-ussr-kinship-research) — как его
+подключить, см. [«Источники»](#источники).
 
 ## Лицензия
 
